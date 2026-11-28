@@ -16,18 +16,11 @@
     "items": {
       "title": "Detailed Component Stack (Plugins, Themes & Versions)",
       "type": "array",
-      "description": "Optional detailed entries with slug, type (plugin or theme), installedVersion, and optional Packagist composerPackage.",
+      "description": "Optional JSON array of entries: [{ \"slug\": \"elementor\", \"type\": \"plugin\", \"installedVersion\": \"3.6.0\", \"composerPackage\": \"vendor/pkg\" }].",
       "editor": "json",
-      "items": {
-        "type": "object",
-        "properties": {
-          "slug": { "type": "string" },
-          "type": { "type": "string", "enum": ["plugin", "theme"], "default": "plugin" },
-          "installedVersion": { "type": "string" },
-          "composerPackage": { "type": "string" }
-        },
-        "required": ["slug"]
-      }
+      "prefill": [
+        { "slug": "elementor", "type": "plugin", "installedVersion": "3.6.0" }
+      ]
     },
     "wordpressCoreVersion": {
       "title": "Target WordPress Core Version",

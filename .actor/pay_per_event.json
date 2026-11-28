@@ -1,0 +1,14 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "minimalMaxTotalChargeUsd": 0.01,
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "wp-component-audited": {
+        "eventTitle": "WordPress Plugin or Theme Supply-Chain Audit",
+        "eventDescription": "Charged once per audited WordPress plugin or theme slug across WordPress.org, WPVulnerability, and optional OSV.dev.",
+        "eventPriceUsd": 0.005,
+        "isPrimary": true
+      }
+    }
+  }
+}

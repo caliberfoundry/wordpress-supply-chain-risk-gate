@@ -1,0 +1,54 @@
+{
+  "title": "WordPress Plugin & Theme Supply-Chain Risk Gate Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "pluginSlugs": {
+      "title": "WordPress Plugin Slugs (Quick List)",
+      "type": "array",
+      "description": "Quick list of WordPress.org plugin slugs to audit at latest version (for example elementor, contact-form-7).",
+      "editor": "stringList",
+      "prefill": [
+        "elementor",
+        "contact-form-7"
+      ]
+    },
+    "items": {
+      "title": "Detailed Component Stack (Plugins, Themes & Versions)",
+      "type": "array",
+      "description": "Optional detailed entries with slug, type (plugin or theme), installedVersion, and optional Packagist composerPackage.",
+      "editor": "json",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slug": { "type": "string" },
+          "type": { "type": "string", "enum": ["plugin", "theme"], "default": "plugin" },
+          "installedVersion": { "type": "string" },
+          "composerPackage": { "type": "string" }
+        },
+        "required": ["slug"]
+      }
+    },
+    "wordpressCoreVersion": {
+      "title": "Target WordPress Core Version",
+      "type": "string",
+      "description": "WordPress core version used to check tested-up-to compatibility drift.",
+      "editor": "textfield",
+      "default": "6.8"
+    },
+    "includeVulnerabilityDetails": {
+      "title": "Include Detailed CVE/Advisory Records",
+      "type": "boolean",
+      "description": "Include per-CVE CVSS, EPSS, KEV, and fixed-version details in each output item.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "HTTP Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-API request timeout in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 30000
+    }
+  }
+}

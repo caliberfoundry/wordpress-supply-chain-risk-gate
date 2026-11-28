@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "slug": { "type": "string" },
+      "type": { "type": "string" },
+      "gateDecision": { "type": "string" },
+      "riskScore": { "type": "integer" },
+      "installedVersion": { "type": ["string", "null"] },
+      "latestVersion": { "type": ["string", "null"] },
+      "affectingVulnCount": { "type": "integer" },
+      "unfixedVulnCount": { "type": "integer" },
+      "kevCount": { "type": "integer" },
+      "maxCvss": { "type": ["number", "null"] },
+      "daysSinceUpdate": { "type": ["integer", "null"] },
+      "activeInstalls": { "type": ["integer", "null"] },
+      "safeUpgradeVersion": { "type": ["string", "null"] },
+      "auditedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Supply-Chain Risk Gate Overview",
+      "transformation": {
+        "fields": [
+          "slug",
+          "type",
+          "gateDecision",
+          "riskScore",
+          "installedVersion",
+          "latestVersion",
+          "affectingVulnCount",
+          "unfixedVulnCount",
+          "kevCount",
+          "maxCvss",
+          "daysSinceUpdate",
+          "activeInstalls",
+          "safeUpgradeVersion"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "slug": { "label": "Slug", "format": "text" },
+          "type": { "label": "Type", "format": "text" },
+          "gateDecision": { "label": "Gate", "format": "text" },
+          "riskScore": { "label": "Risk (0-100)", "format": "number" },
+          "installedVersion": { "label": "Installed", "format": "text" },
+          "latestVersion": { "label": "Latest", "format": "text" },
+          "affectingVulnCount": { "label": "Active Vulns", "format": "number" },
+          "unfixedVulnCount": { "label": "Unfixed", "format": "number" },
+          "kevCount": { "label": "KEV", "format": "number" },
+          "maxCvss": { "label": "Max CVSS", "format": "number" },
+          "daysSinceUpdate": { "label": "Days Stale", "format": "number" },
+          "activeInstalls": { "label": "Active Installs", "format": "number" },
+          "safeUpgradeVersion": { "label": "Safe Upgrade", "format": "text" }
+        }
+      }
+    }
+  }
+}

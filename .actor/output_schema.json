@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "WordPress Supply-Chain Risk Gate Results",
+  "properties": {
+    "audits": {
+      "type": "string",
+      "title": "Supply-Chain Audit Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

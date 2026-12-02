@@ -215,6 +215,9 @@ test('Live integration + Batch Actor Dataset test on real WordPress.org + WPVuln
     assert.ok(typeof items[0].latestVersion === 'string' && items[0].latestVersion.length > 0);
     assert.ok(Number(items[0].historicalVulnCount) > 0);
     assert.ok(Number(items[0].affectingVulnCount) > 0);
+
+    const kvsSummary = await Actor.getValue('SUMMARY');
+    assert.deepEqual(kvsSummary, { audited: 1, stoppedByBudget: false });
   } finally {
     await Actor.exit({ exit: false });
     delete process.env.CRAWLEE_STORAGE_DIR;

@@ -8,6 +8,10 @@
       "type": "array",
       "description": "Quick list of WordPress.org plugin slugs to audit at latest version (for example elementor, contact-form-7).",
       "editor": "stringList",
+      "default": [
+        "elementor",
+        "contact-form-7"
+      ],
       "prefill": [
         "elementor",
         "contact-form-7"

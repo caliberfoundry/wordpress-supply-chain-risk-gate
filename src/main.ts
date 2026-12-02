@@ -143,7 +143,17 @@ export async function startStandbyWpMcpServer(options?: {
  * Runs standard Apify batch execution: normalizes pluginSlugs + items, charges 1 PPE event per unit, and pushes Dataset rows.
  */
 export async function runBatchWpAudit(rawInput: unknown): Promise<{ audited: number; stoppedByBudget: boolean }> {
-  const parsed = ActorInputSchema.parse(rawInput);
+  const inputObj = rawInput && typeof rawInput === 'object' ? (rawInput as Record<string, unknown>) : {};
+  const hasSlugs = Array.isArray(inputObj.pluginSlugs) && inputObj.pluginSlugs.length > 0;
+  const hasItems = Array.isArray(inputObj.items) && inputObj.items.length > 0;
+  const normalizedInput =
+    hasSlugs || hasItems
+      ? inputObj
+      : {
+          ...inputObj,
+          pluginSlugs: ['elementor', 'contact-form-7'],
+        };
+  const parsed = ActorInputSchema.parse(normalizedInput);
 
   const queue: WpAuditInputItem[] = [];
   const seen = new Set<string>();
@@ -203,6 +213,7 @@ export async function runBatchWpAudit(rawInput: unknown): Promise<{ audited: num
     }
   }
 
+  await Actor.setValue('SUMMARY', { audited, stoppedByBudget });
   return { audited, stoppedByBudget };
 }
 

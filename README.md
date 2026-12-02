@@ -1,6 +1,6 @@
 # WordPress Plugin & Theme Supply-Chain Risk Gate
 
-[![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?variant=verified)](https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?s=readme)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?v=1406394119e0d3f5182e54d1203b1212&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?s=readme)
 
 Zero-API-key supply-chain intelligence and security gate for **WordPress agencies, hosting platforms, M&A due diligence teams, and AI coding agents**.
 

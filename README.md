@@ -1,6 +1,7 @@
 # WordPress Plugin Vulnerability & Supply-Chain Checker (MCP)
 
 [![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?v=1406394119e0d3f5182e54d1203b1212&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?s=readme)
+[![caliberfoundry/wordpress-supply-chain-risk-gate MCP server](https://glama.ai/mcp/servers/caliberfoundry/wordpress-supply-chain-risk-gate/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/wordpress-supply-chain-risk-gate)
 
 WordPress Plugin Security Checker, Theme CVE Scanner & CI Supply-Chain Gate. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 

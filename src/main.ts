@@ -95,7 +95,7 @@ export async function startStandbyWpMcpServer(options?: {
       return;
     }
 
-    const requestIdHeader = req.headers['x-apify-request-id'];
+    const requestIdHeader = req.headers['x-actor-request-id'] ?? req.headers['x-apify-request-id'];
     const apifyRequestId = Array.isArray(requestIdHeader) ? requestIdHeader[0] : requestIdHeader;
 
     try {

@@ -167,7 +167,7 @@ test('Standby Server Actor (/mcp) handles readiness probe, X-Actor-Request-ID bi
     assert.equal(probe.status, 200);
 
     const transport = new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${standby.port}/mcp`), {
-      requestInit: { headers: { 'x-apify-request-id': 'wp-req-42' } },
+      requestInit: { headers: { 'x-actor-request-id': 'wp-req-42' } },
     });
     const client = new Client({ name: 'wp-standby-test', version: '1.0.0' });
     await client.connect(transport);

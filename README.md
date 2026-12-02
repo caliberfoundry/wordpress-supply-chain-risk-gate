@@ -90,3 +90,25 @@ Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 - **Does it check exact installed versions?** Yes. Pass `items` with `installedVersion` to filter CVEs affecting your deployed version.
 - **Local CLI Skill ($15.00 on Agensi):** [https://www.agensi.io/skills/wordpress-supply-chain-risk-gate](https://www.agensi.io/skills/wordpress-supply-chain-risk-gate)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "wordpress-supply-chain-risk-gate": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/wordpress-supply-chain-risk-gate .
+docker run -i --rm caliberfoundry/wordpress-supply-chain-risk-gate
+```

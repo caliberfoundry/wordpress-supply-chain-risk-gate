@@ -1,5 +1,7 @@
 # WordPress Plugin & Theme Supply-Chain Risk Gate
 
+[![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?variant=verified)](https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?s=readme)
+
 Zero-API-key supply-chain intelligence and security gate for **WordPress agencies, hosting platforms, M&A due diligence teams, and AI coding agents**.
 
 Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://mcp.apify.com`.

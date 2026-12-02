@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "wordpress-supply-chain-risk-gate",
-  "title": "WordPress Plugin & Theme Supply-Chain Risk Gate",
-  "description": "Zero-key supply-chain risk gate joining WordPress.org Plugin/Theme metadata, WPVulnerability CVE/CVSS/KEV/EPSS feeds, and optional OSV.dev Packagist advisories. Supports batch audits and Apify Standby Server Actor (/mcp).",
+  "title": "WordPress Plugin Vulnerability & Supply-Chain Checker (MCP)",
+  "description": "Check WordPress plugins and themes for CVEs, CISA KEV flags, EPSS exploit scores, abandoned maintenance, and Composer/OSV.dev advisories. Outputs 0-100 risk score, PASS/BLOCK gate, and safe upgrade versions via batch or Standby /mcp.",
   "version": "1.0",
   "buildTag": "latest",
   "usesStandbyMode": true,

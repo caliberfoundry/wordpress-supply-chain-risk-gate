@@ -20,7 +20,7 @@ export function createWpSupplyChainMcpServer(options: WpMcpFactoryOptions = {}):
     {
       title: 'Audit Single WordPress Plugin or Theme Supply-Chain Risk',
       description:
-        'Cross-checks a WordPress plugin or theme slug across WordPress.org, WPVulnerability (CVE/CVSS/KEV/EPSS), and optional OSV.dev Packagist advisories, returning PASS/MONITOR/ACT_NOW/BLOCK gate status.',
+        'Use to security-audit a WordPress plugin or theme by slug. Cross-joins WordPress.org metadata, WPVulnerability CVE/CVSS/KEV/EPSS feeds, and optional OSV.dev advisories into a 0-100 risk score, PASS/MONITOR/ACT_NOW/BLOCK gate, and safeUpgradeVersion.',
       inputSchema: {
         slug: z.string().min(1).max(128).describe('WordPress.org plugin or theme slug (e.g. elementor).'),
         type: z.enum(['plugin', 'theme']).optional().default('plugin').describe('Component type.'),
@@ -57,7 +57,7 @@ export function createWpSupplyChainMcpServer(options: WpMcpFactoryOptions = {}):
     {
       title: 'Audit Full WordPress Plugin & Theme Stack',
       description:
-        'Audits up to 50 WordPress plugins/themes in one call, ranking highest-risk components first and outputting an overall deployment gate.',
+        'Use to scan an entire WordPress plugin and theme inventory (up to 50 items) in a single MCP request, sorting highest-risk vulnerable dependencies first with an overall deployment gate.',
       inputSchema: {
         components: z
           .array(

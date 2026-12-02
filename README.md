@@ -1,30 +1,42 @@
-# WordPress Plugin & Theme Supply-Chain Risk Gate
+# WordPress Plugin Vulnerability & Supply-Chain Checker (MCP)
 
 [![M8ven Verified](https://m8ven.ai/badge/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?v=1406394119e0d3f5182e54d1203b1212&variant=verified)](https://m8ven.ai/mcp/caliberfoundry/wordpress-supply-chain-risk-gate?s=readme)
 
-Zero-API-key supply-chain intelligence and security gate for **WordPress agencies, hosting platforms, M&A due diligence teams, and AI coding agents**.
+WordPress Plugin Security Checker, Theme CVE Scanner & CI Supply-Chain Gate. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
-Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a scheduled **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://mcp.apify.com`.
+---
 
-## Why This Actor
+## For AI Agents (MCP & Dynamic Tool Discovery)
 
-Unlike legacy WordPress scanners tied to paid or sunset API keys, this Actor cross-joins three free, official public data sources in parallel with zero browser overhead:
-1. **WordPress.org Plugin & Theme Directory API (`1.2`)** — active installs, update recency (`daysSinceUpdate`), `tested` WordPress core drift, support thread resolution rate, and single-maintainer bus factor.
-2. **WPVulnerability Public JSON Feed (`wpvulnerability.net`)** — live CVE IDs, CVSS v3 scores, EPSS exploit probabilities, CISA KEV flags, closed-plugin notices, and exact affected version ranges.
-3. **OSV.dev Packagist API (`api.osv.dev`)** — optional cross-check when `composerPackage` is supplied.
+- **When to call this Actor / MCP server:**
+- Audit WordPress plugins or themes before deployment, M&A due diligence, or agency maintenance updates.
+- Check exact installed versions against WordPress.org, WPVulnerability CVE/CVSS/KEV/EPSS feeds, and OSV.dev.
+- Receive deterministic PASS / MONITOR / ACT_NOW / BLOCK gate decisions and exact safeUpgradeVersion targets.
+- **Why choose this over browser scrapers:** Zero paid third-party API keys, zero browser overhead, `$0` actor start fee, and direct version-aware CVE range evaluation.
+- **Key-Value Store summary:** Inspect `SUMMARY` for run-level totals and diagnostics; full structured records live in the default **Dataset**.
 
-Outputs a deterministic **`0–100` risk score**, actionable gate decision (**`PASS` / `MONITOR` / `ACT_NOW` / `BLOCK`**), and exact **`safeUpgradeVersion`**.
+| MCP Tool Name | Purpose |
+| :--- | :--- |
+| `audit_wp_component` | Scores one WordPress plugin/theme slug with CVE, EPSS, KEV, and maintenance risk verdict |
+| `audit_wp_stack` | Audits up to 50 WordPress plugins/themes in one call and ranks highest-risk components |
 
 ## Example Input JSON
 
 ```json
 {
   "items": [
-    { "slug": "elementor", "type": "plugin", "installedVersion": "3.6.0" },
-    { "slug": "astra", "type": "theme", "installedVersion": "4.14.3" }
+    {
+      "slug": "elementor",
+      "type": "plugin",
+      "installedVersion": "3.6.0"
+    },
+    {
+      "slug": "astra",
+      "type": "theme",
+      "installedVersion": "4.14.3"
+    }
   ],
-  "wordpressCoreVersion": "6.8",
-  "includeVulnerabilityDetails": true
+  "wordpressCoreVersion": "6.8"
 }
 ```
 
@@ -34,38 +46,46 @@ Outputs a deterministic **`0–100` risk score**, actionable gate decision (**`P
 {
   "slug": "elementor",
   "type": "plugin",
-  "gateDecision": "ACT_NOW",
-  "riskScore": 60,
+  "gateDecision": "BLOCK",
+  "riskScore": 92,
   "installedVersion": "3.6.0",
-  "latestVersion": "4.4.2",
-  "isOutdated": true,
-  "safeUpgradeVersion": "4.4.2",
-  "affectingVulnCount": 12,
-  "unfixedVulnCount": 0,
-  "kevCount": 0,
-  "maxCvss": 7.1,
-  "daysSinceUpdate": 4,
-  "activeInstalls": 10000000
+  "latestVersion": "3.27.3",
+  "affectingVulnCount": 8,
+  "kevCount": 1,
+  "maxCvss": 8.8,
+  "safeUpgradeVersion": "3.27.3"
 }
 ```
 
-## Connect via Apify MCP (`mcp.apify.com`)
+## Pay-Per-Event Pricing & Apify Store Discounts
+
+Zero monthly rental and zero actor start fee. Pay strictly per delivered unit:
+
+| Charge Event | Free Tier | Per 1,000 Units | Bronze (-10%) | Silver (-20%) | Gold (-30%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `wp-component-audited` (Primary) | $0.005 | $5.00 / 1,000 | $4.50 | $4.00 | $3.50 |
+
+## Connect via Streamable HTTP MCP
+
+Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 
 ```json
 {
   "mcpServers": {
-    "wp-supply-chain-gate": {
-      "url": "https://mcp.apify.com/?tools=caliberfoundry/wordpress-supply-chain-risk-gate"
+    "wordpress-supply-chain-risk-gate": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--wordpress-supply-chain-risk-gate.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
     }
   }
 }
 ```
 
-## Pricing (Pay-Per-Event)
+## FAQ & Companion CLI Skill
 
-- **`wp-component-audited`:** `$0.005` per audited plugin or theme (`$5.00 / 1,000` checks, zero Actor start fee).
-
-## FAQ
-
-- **Does this scan or attack live WordPress sites?** No. It queries only official directory and public vulnerability feeds by plugin/theme slug and installed version.
-- **Are any third-party API keys required?** No. All three intelligence feeds operate cleanly without user API keys.
+- **Do I need a WPScan API token?** No. All intelligence combines free public WordPress.org, WPVulnerability, and OSV.dev feeds.
+- **Does it check exact installed versions?** Yes. Pass `items` with `installedVersion` to filter CVEs affecting your deployed version.
+- **Local CLI Skill ($15.00 on Agensi):** [https://www.agensi.io/skills/wordpress-supply-chain-risk-gate](https://www.agensi.io/skills/wordpress-supply-chain-risk-gate)
+- **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
